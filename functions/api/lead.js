@@ -2,7 +2,7 @@
 // Saves each lead to the D1 database (binding DB) and emails it through Resend (secret RESEND_API_KEY).
 // The lead counts as received if either step works, so a mail outage never loses a lead.
 import { parseLead, emailText, json, hashIp, replyTo, verifyTurnstile, firstName, fillTemplate, alertText } from "../../lib/leads.js";
-import settings from "../../src/data/settings.json" with { type: "json" };
+import settings from "../../lib/site-settings.js";
 
 const MAX_BODY = 20000;          // bytes
 const RATE_LIMIT = 5;            // submissions...

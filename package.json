@@ -4,14 +4,14 @@
   "type": "module",
   "description": "R2 Media website: Astro static site + Decap CMS + Cloudflare Pages Functions + D1",
   "scripts": {
-    "build": "node scripts/build-playlist.mjs && astro check && astro build",
+    "build": "node scripts/build-playlist.mjs && node scripts/build-function-settings.mjs && astro check && astro build",
     "dev": "astro dev",
     "preview": "npm run build && wrangler pages dev",
     "cms": "decap-server",
     "db:migrate:local": "wrangler d1 migrations apply r2-leads --local",
     "db:migrate": "wrangler d1 migrations apply r2-leads --remote",
     "deploy": "npm run build && wrangler pages deploy",
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node scripts/build-function-settings.mjs && node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",
