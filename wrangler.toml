@@ -1,6 +1,6 @@
 # Cloudflare Pages project for the R2 Media website.
 # Static site in public/, server code in functions/, lead database in D1.
-name = "r2-media-site"
+name = "r2-media-final"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-10-20"
 
