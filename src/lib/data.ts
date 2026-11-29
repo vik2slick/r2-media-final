@@ -19,6 +19,7 @@ const settingsSchema = z.object({
   servicesLine: text, serviceAreaLine: text, calendlyUrl: url,
   instagram: optionalUrl, facebook: optionalUrl, youtube: optionalUrl, weddingwire: optionalUrl,
   turnstileSiteKey: optional,
+  autoReply: z.object({ enabled: z.boolean(), subject: text, message: text }),
   music: z.object({ autoplay: z.boolean(), volume: z.number().min(0).max(1), shuffle: z.boolean() }),
   tracking: z.object({
     gtmId: optional, ga4ViaGtm: z.boolean(), ga4Id: optional, googleAdsId: optional,

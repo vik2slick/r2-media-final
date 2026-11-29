@@ -1,10 +1,11 @@
 // A plain summary of the business for AI assistants (llms.txt), built from the CMS content.
 import type { APIRoute } from "astro";
-import { settings, site, telSchema, ordered, posts } from "../lib/site";
+import { settings, site, telSchema, ordered, posts, landingPages } from "../lib/site";
 
 export const GET: APIRoute = async () => {
   const faqs = await ordered("faqs");
   const blog = await posts();
+  const areas = await landingPages();
   const text = `# ${settings.businessName}
 
 > ${settings.description}
@@ -22,6 +23,6 @@ export const GET: APIRoute = async () => {
 ## Frequently asked questions
 
 ${faqs.map(({ data }) => `### ${data.question}\n${data.answer}`).join("\n\n")}
-${blog.length ? `\n## Blog\n\n${blog.map((p) => `- [${p.data.title}](${site}/blog/${p.id}): ${p.data.description}`).join("\n")}\n` : ""}`;
+${areas.length ? `\n## Service and area pages\n\n${areas.map((p) => `- [${p.data.seoTitle}](${site}/${p.id}): ${p.data.description}`).join("\n")}\n` : ""}${blog.length ? `\n## Blog\n\n${blog.map((p) => `- [${p.data.title}](${site}/blog/${p.id}): ${p.data.description}`).join("\n")}\n` : ""}`;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

@@ -142,6 +142,15 @@ Push to GitHub when you're done and Cloudflare publishes it. `npm run deploy` st
 
 They arrive by email, and you can download all of them anytime at `https://yourdomain.com/admin/leads` (any username, your `ADMIN_PASSWORD`). How a lead flows: chat or form → `/api/lead` → checked (valid email, your own site, not a bot, at most 5 per visitor per 10 minutes) → saved to D1 → emailed to you with Reply-To set to the client.
 
+### Instant reply and phone alerts
+
+- **Auto-reply to the client:** every chat or form lead gets an immediate thank-you email with your Calendly link and phone number. Edit the wording in the editor → Business details & settings → Instant reply to new leads. It needs Resend (`RESEND_API_KEY`, `LEAD_FROM_EMAIL`) **and** Turnstile (`TURNSTILE_SECRET_KEY`): the auto-reply goes to whatever address a visitor types, so it only runs once Turnstile confirms a real person.
+- **Alert on your phone:** install the free **ntfy** app (iPhone or Android), tap **+**, and subscribe to a topic with a long random name nobody could guess (e.g. `r2-leads-` plus 20 random letters). In Cloudflare, add that name as the secret `NTFY_TOPIC`. Each new lead then pings your phone with the event type, date and the person's first name (contact details stay in your email and the leads download).
+
+### Area and service pages
+
+`/napa-wedding-dj`, `/lake-tahoe-wedding-dj`, `/bay-area-event-dj` and `/sacramento-photo-booth-rental` live in `src/content/landing/` and are edited in the editor under **Area & service pages**. Add more (Roseville, Davis, Folsom…) with **New Page**; each page needs its own real content, not a copy of another page with the city swapped. They're linked from the footer and included in the sitemap automatically.
+
 Privacy housekeeping is automatic: visitor IP codes are erased after a day, and the chat forgets a visitor's contact details in their browser once their request is sent. To delete old leads automatically, add a variable `LEAD_RETENTION_MONTHS` (e.g. `24`) in `wrangler.toml` under `[vars]`; it's off by default so your lead history stays complete.
 
 ## Security

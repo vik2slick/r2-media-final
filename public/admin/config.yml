@@ -45,6 +45,39 @@ collections:
       - { label: Draft (hide from the site), name: draft, widget: boolean, default: false }
       - { label: Post, name: body, widget: markdown }
 
+  # ---------------- AREA & SERVICE PAGES ----------------
+  - name: landing
+    label: Area & service pages
+    label_singular: Page
+    folder: src/content/landing
+    create: true
+    slug: "{{slug}}"
+    identifier_field: footerLabel
+    preview_path: "{{slug}}"
+    summary: "{{order}}. {{footerLabel}}"
+    fields:
+      - { label: Order in the footer, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Footer link text, name: footerLabel, widget: string, hint: "e.g. “Napa wedding DJ”. The page address comes from this the first time you save, e.g. /napa-wedding-dj." }
+      - { label: Google title, name: seoTitle, widget: string, pattern: ['^.{0,60}$', "60 characters or fewer."], hint: "City + service, e.g. “Napa Wedding DJ & Photo Booth”." }
+      - { label: Google description, name: description, widget: text, pattern: ['^[\s\S]{50,160}$', "Between 50 and 160 characters."] }
+      - { label: Small label above the heading, name: eyebrow, widget: string }
+      - { label: Heading, name: heading, widget: string }
+      - { label: Heading, second line (blue), name: headingAccent, widget: string, required: false }
+      - { label: Intro paragraph, name: lead, widget: text }
+      - { label: Photo, name: image, widget: image, choose_url: false }
+      - { label: Photo description, name: imageAlt, widget: string }
+      - { label: Photo focus point, name: imageFocus, widget: string, required: false, hint: "e.g. “50% 50%”. Leave empty for the center." }
+      - { label: Service (for Google), name: serviceType, widget: string, hint: "e.g. “Wedding DJ and MC” or “Photo booth rental”." }
+      - { label: Cities and areas (for Google), name: areaServed, widget: list }
+      - label: Questions and answers
+        name: faqs
+        widget: list
+        summary: "{{fields.question}}"
+        fields:
+          - { label: Question, name: question, widget: string }
+          - { label: Answer, name: answer, widget: text }
+      - { label: Page text, name: body, widget: markdown }
+
   # ---------------- HOME PAGE LISTS ----------------
   - name: reviews
     label: Reviews
@@ -355,6 +388,14 @@ collections:
           - { label: YouTube, name: youtube, widget: string, required: false }
           - { label: WeddingWire, name: weddingwire, widget: string, required: false }
           - { label: Turnstile site key (spam protection), name: turnstileSiteKey, widget: string, required: false, hint: "From Cloudflare → Turnstile. Its secret key goes in Cloudflare as TURNSTILE_SECRET_KEY." }
+          - label: Instant reply to new leads
+            name: autoReply
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Send an automatic reply, name: enabled, widget: boolean, hint: "Goes out right after someone sends the chat or quote form. Needs Resend and Turnstile set up." }
+              - { label: Subject, name: subject, widget: string }
+              - { label: Message, name: message, widget: text, hint: "You can use {firstName}, {calendlyUrl}, {phone}, {siteUrl} and {businessName}." }
           - label: Music player
             name: music
             widget: object

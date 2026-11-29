@@ -52,3 +52,8 @@ export function pageTitle(title: string) {
   const full = `${title} | ${settings.businessName}`;
   return full.length <= 60 ? full : title;
 }
+
+export async function landingPages() {
+  const all = await getCollection("landing");
+  return all.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+}

@@ -1,13 +1,14 @@
 // POST /api/lead — receives leads from the chat assistant and the quote form.
 // Saves each lead to the D1 database (binding DB) and emails it through Resend (secret RESEND_API_KEY).
 // The lead counts as received if either step works, so a mail outage never loses a lead.
-import { parseLead, emailText, json, hashIp, replyTo, verifyTurnstile } from "../../lib/leads.js";
+import { parseLead, emailText, json, hashIp, replyTo, verifyTurnstile, firstName, fillTemplate, alertText } from "../../lib/leads.js";
+import settings from "../../src/data/settings.json" with { type: "json" };
 
 const MAX_BODY = 20000;          // bytes
 const RATE_LIMIT = 5;            // submissions...
 const RATE_WINDOW = "-10 minutes"; // ...per visitor in this window
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   // Only accept posts from this site (plus any extra origins listed in ALLOWED_ORIGINS).
   // Browsers always send Origin on these requests; scripts that leave it out are refused.
   const origin = request.headers.get("Origin");
@@ -82,6 +83,38 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!saved && !emailed) return json(500, { ok: false, error: "Could not record your request" });
+
+  // After answering the visitor: auto-reply to the client and a phone alert to you (both optional)
+  const later = [];
+  const auto = settings.autoReply || {};
+  // The auto-reply goes to the address the visitor typed, so it only runs when Turnstile has confirmed a real person
+  // (otherwise bots could use your site to email strangers).
+  if (auto.enabled && env.RESEND_API_KEY && env.LEAD_FROM_EMAIL && (env.TURNSTILE_SECRET_KEY || env.AUTO_REPLY_WITHOUT_TURNSTILE === "true")) {
+    const values = { firstName: firstName(lead.name), calendlyUrl: settings.calendlyUrl, phone: settings.phone, siteUrl: settings.siteUrl, businessName: settings.businessName };
+    later.push(fetch(env.RESEND_API_URL || "https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.LEAD_FROM_EMAIL,
+        to: [lead.email],
+        reply_to: (env.LEAD_TO_EMAIL || settings.email).split(",")[0].trim(),
+        subject: fillTemplate(auto.subject, values),
+        text: fillTemplate(auto.message, values),
+      }),
+    }).then(async (r) => { if (!r.ok) console.error("Auto-reply error", r.status, await r.text()); }).catch((e) => console.error("Auto-reply error", e)));
+  }
+  // Instant phone alert through the free ntfy app (set NTFY_TOPIC to a long random name)
+  if (env.NTFY_TOPIC) {
+    later.push(fetch(`${env.NTFY_SERVER || "https://ntfy.sh"}/${encodeURIComponent(env.NTFY_TOPIC)}`, {
+      method: "POST",
+      headers: { Title: `New ${settings.businessName || "website"} lead`, Priority: "high", Tags: "tada" },
+      body: alertText(lead),
+    }).catch((e) => console.error("Alert error", e)));
+  }
+  if (later.length) {
+    const all = Promise.all(later);
+    if (waitUntil) waitUntil(all); else await all;
+  }
   return json(200, { ok: true });
 }
 

@@ -4,20 +4,22 @@ import LogoSprite from "../components/LogoSprite.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Widgets from "../components/Widgets.astro";
+import MobileCta from "../components/MobileCta.astro";
 import { settings, absolute } from "../lib/site";
 
 interface Props {
   title: string; description: string; path: string;
   ogTitle?: string; ogDescription?: string; ogImage?: string; ogType?: string;
   jsonLd?: object[]; home?: boolean; preload?: { src: string; srcset: string; sizes: string };
-  extraCss?: string[]; noindex?: boolean;
+  extraCss?: string[]; noindex?: boolean; formOnPage?: boolean;
 }
 const { title, description, path, ogTitle = title, ogDescription = description, ogImage = "/assets/img/brand/og-image.jpg",
-  ogType = "website", jsonLd = [], home = false, preload, extraCss = [], noindex = false } = Astro.props;
+  ogType = "website", jsonLd = [], home = false, preload, extraCss = [], noindex = false, formOnPage = home } = Astro.props;
 const canonical = absolute(path);
 // The home page needs every feature; other pages skip the hero sparkle, card carousels and booking calendar
-const homeOnly = ["components/sparkle", "components/carousel", "components/booking", "components/quote-form"];
-const scripts = ["config", "core", "components/analytics", "components/nav", ...(home ? homeOnly : []), "components/chatbot", "components/player"];
+const homeOnly = ["components/sparkle", "components/carousel", "components/booking"];
+const scripts = ["config", "core", "components/analytics", "components/nav", ...(home ? homeOnly : []),
+  ...(formOnPage ? ["components/quote-form"] : []), "components/chatbot", "components/player"];
 const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
 <!DOCTYPE html>
@@ -61,5 +63,6 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 </main>
 <Footer home={home} />
 <Widgets />
+<MobileCta formOnPage={formOnPage} />
 </body>
 </html>

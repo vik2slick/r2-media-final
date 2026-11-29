@@ -22,6 +22,26 @@ export const collections = {
     loader: glob({ pattern: "*.json", base: "src/content/faqs" }),
     schema: z.object({ question: z.string(), answer: z.string(), ...ordered }),
   }),
+  // Service-area and service pages (e.g. /napa-wedding-dj). Each file in src/content/landing is one page.
+  landing: defineCollection({
+    loader: glob({ pattern: "*.md", base: "src/content/landing" }),
+    schema: z.object({
+      seoTitle: z.string().max(60),
+      description: z.string().min(50).max(160),
+      eyebrow: z.string(),
+      heading: z.string(),
+      headingAccent: z.string().default(""),
+      lead: z.string(),
+      image: z.string(),
+      imageAlt: z.string(),
+      imageFocus: z.string().default(""),
+      serviceType: z.string(),
+      areaServed: z.array(z.string()).default([]),
+      footerLabel: z.string(),
+      faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+      ...ordered,
+    }),
+  }),
   blog: defineCollection({
     loader: glob({ pattern: "*.md", base: "src/content/blog" }),
     schema: z.object({

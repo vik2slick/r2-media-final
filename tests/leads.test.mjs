@@ -65,3 +65,46 @@ test("verifyTurnstile accepts only a confirmed token", async (t) => {
   assert.equal(await verifyTurnstile("tok", "1.2.3.4", { TURNSTILE_SECRET_KEY: "s" }), true);
   assert.equal(await verifyTurnstile("", "1.2.3.4", { TURNSTILE_SECRET_KEY: "s" }), false);
 });
+
+import { firstName, fillTemplate, alertText } from "../lib/leads.js";
+
+test("firstName only lets a plain first name into the auto-reply", () => {
+  assert.equal(firstName("Ana Ruiz"), "Ana");
+  assert.equal(firstName("José"), "José");
+  assert.equal(firstName("Buy-cheap-pills.example.com now"), "");
+  assert.equal(firstName("<b>x</b>"), "");
+  assert.equal(firstName(""), "");
+});
+
+test("fillTemplate fills placeholders and falls back to 'Hi there'", () => {
+  assert.equal(fillTemplate("Hi {firstName}, call {phone}", { firstName: "Ana", phone: "(916) 890-4900" }), "Hi Ana, call (916) 890-4900");
+  assert.equal(fillTemplate("Hi {firstName},", { firstName: "" }), "Hi there,");
+  assert.equal(fillTemplate("{unknown}", {}), "{unknown}");
+});
+
+test("alertText has no email address or phone number", () => {
+  const t = alertText({ name: "Ana Ruiz", email: "ana@example.com", phone: "916-555-0100", event_type: "Wedding", event_date: "2027-06-06", location: "Napa", source: "Quote form" });
+  assert.ok(t.includes("Wedding") && t.includes("Ana") && t.includes("Napa"));
+  assert.ok(!t.includes("@") && !t.includes("555"));
+});
+
+test("auto-reply goes out only when Turnstile is on; phone alert when NTFY_TOPIC is set", async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    calls.push(String(url));
+    return new Response(JSON.stringify(String(url).includes("siteverify") ? { success: true } : { id: "x" }));
+  });
+  const req = () => new Request("https://site.test/api/lead", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://site.test" },
+    body: JSON.stringify({ name: "Ana", email: "ana@example.com", cfToken: "ok" }) });
+  const base = { RESEND_API_KEY: "k", LEAD_TO_EMAIL: "me@example.com", LEAD_FROM_EMAIL: "Site <leads@example.com>" };
+
+  // Without Turnstile: only the email to you, no auto-reply to the visitor
+  assert.equal((await onRequestPost({ request: req(), env: base })).status, 200);
+  assert.equal(calls.filter((u) => u.includes("resend")).length, 1);
+
+  // With Turnstile and ntfy: email to you, auto-reply, and phone alert
+  calls.length = 0;
+  assert.equal((await onRequestPost({ request: req(), env: { ...base, TURNSTILE_SECRET_KEY: "s", NTFY_TOPIC: "secret-topic" } })).status, 200);
+  assert.equal(calls.filter((u) => u.includes("resend")).length, 2);
+  assert.equal(calls.filter((u) => u.includes("ntfy.sh/secret-topic")).length, 1);
+});

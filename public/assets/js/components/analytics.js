@@ -75,7 +75,7 @@
 
   // Phone and email taps
   document.addEventListener("click", function (e) {
-    var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-    if (link) R2.track("contact", { method: link.href.indexOf("tel:") === 0 ? "phone" : "email" });
+    var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href^="sms:"]');
+    if (link) R2.track("contact", { method: link.href.indexOf("tel:") === 0 ? "phone" : link.href.indexOf("sms:") === 0 ? "text" : "email" });
   });
 })();

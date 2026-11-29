@@ -46,5 +46,10 @@
     "Event photography",
     "Photo booth rental"
   ],
-  "turnstileSiteKey": ""
+  "turnstileSiteKey": "",
+  "autoReply": {
+    "enabled": true,
+    "subject": "Thanks for reaching out to {businessName}!",
+    "message": "Hi {firstName},\n\nThanks for telling us about your event! We have your details and will reply within one business day with ideas and a custom quote.\n\nWant to talk sooner? Pick a time for a quick call: {calendlyUrl}\nOr call or text us at {phone}.\n\nTalk soon,\nDJ Vik and the {businessName} team\n{siteUrl}"
+  }
 }

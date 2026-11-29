@@ -1,0 +1,77 @@
+---
+// Service-area and service pages, one per file in src/content/landing (editable at /admin → Area & service pages).
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import { landingPages, ordered, settings, site, pageTitle, responsive } from "../lib/site";
+import { faqPage, servicePage, breadcrumbs } from "../lib/schema";
+
+export async function getStaticPaths() {
+  return (await landingPages()).map((entry) => ({ params: { page: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const url = `${site}/${entry.id}`;
+const reviews = (await ordered("reviews")).slice(0, 2);
+const heroSizes = "(max-width: 640px) calc(100vw - 48px), 540px";
+const heroImg = await responsive(d.image);
+const jsonLd = [
+  servicePage({ name: d.seoTitle, description: d.description, serviceType: d.serviceType, areaServed: d.areaServed, url }),
+  breadcrumbs([[settings.businessName, `${site}/`], [d.footerLabel, url]]),
+  ...(d.faqs.length ? [faqPage(d.faqs)] : []),
+];
+---
+<Base title={pageTitle(d.seoTitle)} description={d.description} path={`/${entry.id}`} jsonLd={jsonLd} formOnPage
+  extraCss={["/assets/css/blog.css"]} preload={{ src: heroImg.src, srcset: heroImg.srcset, sizes: heroSizes }}>
+  <section class="hero bleed landing-hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h1 class="hero-title" id="page-title">{d.heading}{d.headingAccent && <><br><em class="hl">{d.headingAccent}</em></>}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Check your date</a>
+        <button class="btn btn-ghost" type="button" data-open-chat>Share your event idea</button>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <img class="hp-main" src={heroImg.src} srcset={heroImg.srcset} sizes={heroSizes} alt={d.imageAlt}
+        width={heroImg.width} height={heroImg.height} fetchpriority="high" style={d.imageFocus ? `object-position: ${d.imageFocus}` : undefined}>
+    </div>
+  </section>
+
+  <section class="section bleed" aria-label="Details">
+    <div class="prose landing-prose"><Content /></div>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="section section-alt bleed" aria-labelledby="lp-reviews">
+      <SectionHead id="lp-reviews" eyebrow="Kind words" heading="5.0 on WeddingWire.">
+        <a class="link-btn" href={settings.weddingwire} target="_blank" rel="noopener">Read all our reviews →</a>
+      </SectionHead>
+      <div class="landing-reviews">
+        {reviews.map(({ data }) => (
+          <figure class="card review">
+            <p class="stars" role="img" aria-label={`Rated ${data.rating} out of 5`}>{"★".repeat(data.rating)}</p>
+            <h3>{data.title}</h3>
+            <blockquote>{data.text}</blockquote>
+            <figcaption>{data.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {d.faqs.length > 0 && (
+    <section class="section bleed narrow" aria-labelledby="lp-faq">
+      <SectionHead id="lp-faq" eyebrow="Questions" heading="Good to know." />
+      <div class="faq">{d.faqs.map((f) => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>
+    </section>
+  )}
+
+  <section class="section section-alt bleed narrow" id="contact" aria-labelledby="contact-title">
+    <SectionHead id="contact-title" eyebrow="Get a quote" heading="Check your date." />
+    <QuoteForm />
+  </section>
+</Base>

@@ -1,8 +1,9 @@
 ---
-import { settings, telHref, socials } from "../lib/site";
+import { settings, telHref, socials, landingPages } from "../lib/site";
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const year = new Date().getFullYear();
+const areas = await landingPages();
 ---
 <footer class="site-footer bleed">
   <div class="footer-inner">
@@ -10,6 +11,7 @@ const year = new Date().getFullYear();
       <a class="brand" href={home ? "#top" : "/"} aria-label={home ? "R2 Media, back to top" : "R2 Media home"}><svg class="logo logo-lg" aria-hidden="true"><use href="#r2-logo"/></svg></a>
       <p class="footer-tag">{settings.servicesLine}</p>
       <p class="footer-tag">{settings.serviceAreaLine}</p>
+      {areas.length > 0 && <p class="footer-tag footer-areas">{areas.map((a, i) => <>{i > 0 && " · "}<a href={`/${a.id}`}>{a.data.footerLabel}</a></>)}</p>}
     </div>
     <address class="footer-contact">
       <p><span class="mono">Email</span> <a href={`mailto:${settings.email}`}>{settings.email}</a></p>

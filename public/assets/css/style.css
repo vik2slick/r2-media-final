@@ -294,6 +294,14 @@ h3 { font-size: 1.55rem; }
 .field input[aria-invalid="true"] { border-color: var(--danger); }
 .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .form-status { color: var(--muted); }
+.form-lede { margin: 0; color: var(--muted); }
+.more-details { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.more-details > summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; }
+.more-details > summary::-webkit-details-marker { display: none; }
+.more-details > summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--accent); font-weight: 700; }
+.more-details[open] > summary::before { content: "–"; }
+.more-details > summary span { color: var(--muted); font-weight: 400; }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 4px 0 18px; }
 .form-status.ok { color: var(--accent); }
 .form-status.err { color: var(--danger); }
 
@@ -463,7 +471,7 @@ h3 { font-size: 1.55rem; }
   .service:hover, .step-card:hover { transform: none; }
 
   .event { min-height: 300px; }
-  .events, .steps, .quote-form { grid-template-columns: minmax(0, 1fr); }
+  .events, .steps, .quote-form, .more-grid { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 14px; }
   .decks-grid { gap: 48px; }
   .deck-photo { margin-bottom: 36px; }
@@ -484,6 +492,20 @@ h3 { font-size: 1.55rem; }
   .player-title { font-size: .98rem; }
   .chat-launcher { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 64px; height: 64px; padding: 0; justify-content: center; border-radius: 50%; }
   .chat-launcher-text, .chat-launcher-dot { display: none; }
+  /* Quick-contact bar: sits in the dock left of the chat button; moves above the music player when songs are added */
+  .mobile-cta { position: fixed; z-index: 65; display: flex; gap: 6px; padding: 6px; align-items: stretch;
+    left: calc(12px + env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 92px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); height: 64px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 18px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow); }
+  .mobile-cta a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border-radius: 12px; color: var(--fg); text-decoration: none; font: 600 .78rem/1 var(--f-body); }
+  .mobile-cta a:active { background: var(--bg-alt); }
+  .mobile-cta svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+  .mobile-cta .mobile-cta-main { flex: 1.5; background: var(--accent-fill); color: var(--accent-ink); font-size: .9rem; }
+  body:has(#player:not([hidden])) .mobile-cta { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); }
+  body:has(#player:not([hidden])) { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.chat-panel:not([hidden])) .mobile-cta { display: none; }
   .chat-launcher-icon { display: block; }
   .chat-panel { right: 0; bottom: 0; width: 100vw; height: 100%; height: 100dvh; border-radius: 0; border: 0; padding-top: env(safe-area-inset-top, 0px); }
 }
@@ -493,6 +515,9 @@ h3 { font-size: 1.55rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Quick-contact bar is for phones only */
+@media (min-width: 641px) { .mobile-cta { display: none; } }
 
 /* Bot check, shown only when Cloudflare needs a click (rare) */
 .r2-turnstile { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1000; }
