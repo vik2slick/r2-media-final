@@ -1,0 +1,21 @@
+---
+import { settings, telHref, socials } from "../lib/site";
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer bleed">
+  <div class="footer-inner">
+    <div>
+      <a class="brand" href={home ? "#top" : "/"} aria-label={home ? "R2 Media, back to top" : "R2 Media home"}><svg class="logo logo-lg" aria-hidden="true"><use href="#r2-logo"/></svg></a>
+      <p class="footer-tag">{settings.servicesLine}</p>
+      <p class="footer-tag">{settings.serviceAreaLine}</p>
+    </div>
+    <address class="footer-contact">
+      <p><span class="mono">Email</span> <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+      <p><span class="mono">Phone</span> <a href={telHref}>{settings.phone}</a></p>
+      <p><span class="mono">Social</span> {socials.map(([name, url], i) => <>{i > 0 && " · "}<a href={url} target="_blank" rel="noopener">{name}</a></>)}</p>
+    </address>
+  </div>
+  <p class="footer-base">© <span id="year">{year}</span> R2 Media. All rights reserved. · <a href="/blog">Blog</a> · <a href="/privacy">Privacy policy</a> · <a href="/privacy#choices">Your privacy choices</a></p>
+</footer>

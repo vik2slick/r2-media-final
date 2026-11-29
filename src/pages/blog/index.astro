@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import Pic from "../../components/Pic.astro";
+import { posts, settings } from "../../lib/site";
+import { business } from "../../lib/schema";
+const list = await posts();
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+<Base title={`Wedding & Event Planning Blog | ${settings.businessName}`} path="/blog" extraCss={["/assets/css/blog.css"]}
+  description="Wedding and event planning ideas from R2 Media: music, timelines, photos and photo booths in Sacramento, Napa, the Bay Area and Lake Tahoe."
+  jsonLd={[business()]}>
+  <section class="section bleed blog-list" aria-labelledby="blog-title">
+    <header class="section-head">
+      <p class="eyebrow">The R2 Media blog</p>
+      <h1 id="blog-title" class="blog-h1">Ideas for <em>your next event.</em></h1>
+    </header>
+    {list.length === 0 && <p class="sub">New posts are on the way.</p>}
+    <div class="post-grid">
+      {list.map((p) => (
+        <article class="card post-card">
+          {p.data.cover && <a href={`/blog/${p.id}`} tabindex="-1" aria-hidden="true"><Pic class="post-cover" src={p.data.cover} sizes="(max-width: 700px) 100vw, 560px" /></a>}
+          <div class="post-card-body">
+            <p class="post-date"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></p>
+            <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
+            <p class="muted">{p.data.description}</p>
+            <a class="link-btn" href={`/blog/${p.id}`}>Read more →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

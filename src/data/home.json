@@ -1,0 +1,294 @@
+{
+  "hero": {
+    "keywordHeading": "Sacramento wedding & event DJ · Photography · Photo Booth",
+    "title": "Rock & Rave",
+    "titleAccent": "at your event.",
+    "lead": "For 16 years, R2 Media has been one team for the music, the photos and the photo booth at weddings and events across Sacramento, Napa, the Bay Area and Lake Tahoe. You get a packed dance floor, pictures you'll actually frame, and one point of contact from the first call to the last song.",
+    "primaryButton": "Check your date",
+    "secondaryButton": "Share your event idea",
+    "image": "/src/assets/images/dj-booth-view-dance-floor.jpg",
+    "imageAlt": "A packed wedding dance floor seen from R2 Media's DJ booth, with the DJ laptop in the foreground",
+    "inset": "/src/assets/images/dj-first-dance-selfie.jpg",
+    "insetAlt": "R2 Media's DJ smiling from the DJ booth during a couple's first dance",
+    "insetFocus": "86% 50%",
+    "tagScript": "Now booking",
+    "tagText": "2027 weddings"
+  },
+  "services": {
+    "eyebrow": "What we bring",
+    "heading": "Three services. One crew.",
+    "headingAccent": "Zero vendor juggling.",
+    "intro": "Book one service or bundle them all. When the DJ, photographer and booth team already work together, your timeline runs smoother and nothing falls through the cracks."
+  },
+  "decks": {
+    "eyebrow": "Behind the decks",
+    "heading": "From the first dance",
+    "headingAccent": "to the closing toast.",
+    "cards": [
+      {
+        "script": "At the wedding",
+        "title": "Elegant all evening. Unforgettable after dinner.",
+        "text": "Soft strings for the ceremony, a warm lounge set for cocktails, then a reception that builds to a packed floor. Your DJ is also your MC, guiding introductions, toasts and the cake cutting with timing that feels effortless.",
+        "image": "/src/assets/images/wedding-sparkler-moment.jpg",
+        "imageAlt": "Newlyweds embracing under cold-spark fountains at a nighttime wedding while R2 Media's photographer captures the moment",
+        "imageFocus": "",
+        "inset": "/src/assets/images/dj-first-dance-selfie.jpg",
+        "insetAlt": "R2 Media's DJ smiling from the DJ booth while a couple shares their first dance",
+        "insetFocus": "86% 50%",
+        "insetLeft": true
+      },
+      {
+        "script": "At the company party",
+        "title": "Polished for the program. Ready for the after-party.",
+        "text": "Walk-up music for speakers, clean mic handoffs during awards, and background sets that let people network. When the formal part ends, we turn the room into the party your team talks about all year.",
+        "image": "/src/assets/images/dj-booth-view-dance-floor.jpg",
+        "imageAlt": "Guests dancing at a candlelit reception, seen from R2 Media's DJ booth with the DJ laptop in front",
+        "imageFocus": "50% 62%",
+        "inset": "/src/assets/images/party-selfie.jpg",
+        "insetAlt": "Smiling guests taking a selfie on a lively dance floor with glow sticks",
+        "insetFocus": "62% 50%",
+        "insetLeft": false
+      }
+    ]
+  },
+  "events": {
+    "eyebrow": "Who we work with",
+    "heading": "Built for the events",
+    "headingAccent": "that matter to you.",
+    "cards": [
+      {
+        "title": "Weddings",
+        "text": "From the processional to the last dance, we plan every cue with you and your coordinator. Ceremony sound, cocktail hour, introductions, first dances and a reception that feels like you.",
+        "button": "Plan my wedding →",
+        "chatTopic": "Wedding",
+        "image": "/src/assets/images/tent-reception-dance.jpg"
+      },
+      {
+        "title": "Company events",
+        "text": "Holiday parties, galas, product launches, conferences and team nights. Clean, on-brand presentation, background music that sets the tone, and branded booth prints your team will post.",
+        "button": "Plan a company event →",
+        "chatTopic": "Company event",
+        "image": "/src/assets/images/corporate-panel.jpg"
+      },
+      {
+        "title": "Birthdays & milestones",
+        "text": "Sweet 16s, quinceañeras, 30ths, 50ths and every milestone in between. We bring the energy, the photos and the booth so you can enjoy your own party.",
+        "button": "Plan a birthday →",
+        "chatTopic": "Birthday",
+        "image": "/src/assets/images/birthday-balloons.jpg"
+      },
+      {
+        "title": "Parties & more",
+        "text": "Graduations, anniversaries, school dances, fundraisers and backyard celebrations. If people are gathering, we can make it a night to remember.",
+        "button": "Tell us your idea →",
+        "chatTopic": "Party",
+        "image": "/src/assets/images/dusk-dance-party.jpg"
+      }
+    ]
+  },
+  "timeline": {
+    "eyebrow": "How a night runs",
+    "heading": "We plan every minute",
+    "headingAccent": "so you don't have to.",
+    "intro": "Every booking gets an online planning portal and a planning call. We build a run of show with you, share it with your venue and coordinator, and keep it on track all night. Here's a typical wedding reception.",
+    "button": "Start planning with our assistant",
+    "listLabel": "Sample wedding reception timeline",
+    "items": [
+      {
+        "time": "5:00 PM",
+        "title": "Ceremony",
+        "detail": "Mic'd officiant, processional and recessional cues"
+      },
+      {
+        "time": "5:30 PM",
+        "title": "Cocktail hour",
+        "detail": "Lounge set, photo booth opens, family photos"
+      },
+      {
+        "time": "6:30 PM",
+        "title": "Grand entrance",
+        "detail": "Wedding party introductions, dance lighting on"
+      },
+      {
+        "time": "6:45 PM",
+        "title": "First dance & toasts",
+        "detail": "Wireless mics, photographer in position"
+      },
+      {
+        "time": "7:00 PM",
+        "title": "Dinner",
+        "detail": "Background mix at conversation volume"
+      },
+      {
+        "time": "8:00 PM",
+        "title": "Open dancing",
+        "detail": "Floor opens with your must-plays"
+      },
+      {
+        "time": "10:45 PM",
+        "title": "Last dance & exit",
+        "detail": "Private last dance, sparkler exit photos"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "Booking is simple",
+    "heading": "From first hello to last song in four steps.",
+    "steps": [
+      {
+        "title": "Share your idea",
+        "text": "Tell our chat assistant about your event, or fill in the quick form. It takes about two minutes.",
+        "link": "chat",
+        "linkText": "Start the chat →"
+      },
+      {
+        "title": "Book a call",
+        "text": "Pick a time on our calendar. We'll talk through your vision, your venue and your budget.",
+        "link": "book",
+        "linkText": "See open times →"
+      },
+      {
+        "title": "Lock it in",
+        "text": "Sign online and place a deposit to reserve your date. Then the fun planning starts.",
+        "link": "none",
+        "linkText": ""
+      },
+      {
+        "title": "Enjoy the night",
+        "text": "We arrive early, set up, and run the show. You enjoy your guests.",
+        "link": "none",
+        "linkText": ""
+      }
+    ]
+  },
+  "packages": {
+    "eyebrow": "Packages",
+    "heading": "Bundle and save.",
+    "intro": "Every package is customized to your event. Share your date, venue and guest count, and we'll send a personal quote within 24 hours."
+  },
+  "gallery": {
+    "eyebrow": "Recent work",
+    "heading": "Moments",
+    "headingAccent": "worth framing.",
+    "items": [
+      {
+        "image": "/src/assets/images/outdoor-wedding-dance-string-lights.jpg",
+        "alt": "Wedding guests dancing together on an outdoor patio under string lights at dusk",
+        "caption": "Golden-hour dance floor",
+        "size": "large",
+        "focus": ""
+      },
+      {
+        "image": "/src/assets/images/dj-turntables-lights.jpg",
+        "alt": "An R2 Media DJ mixing on turntables with dance-floor lights",
+        "caption": "On the decks",
+        "size": "small",
+        "focus": "30% 50%"
+      },
+      {
+        "image": "/src/assets/images/wedding-rings.jpg",
+        "alt": "Wedding rings and bouquet",
+        "caption": "The details",
+        "size": "small",
+        "focus": ""
+      },
+      {
+        "image": "/src/assets/images/party-selfie.jpg",
+        "alt": "Smiling guests taking a selfie on a busy dance floor with glow sticks and string lights",
+        "caption": "Party selfie",
+        "size": "wide",
+        "focus": "50% 60%"
+      },
+      {
+        "image": "/src/assets/images/corporate-toast.jpg",
+        "alt": "Guests raising glasses at a company party",
+        "caption": "Company toast",
+        "size": "wide",
+        "focus": ""
+      },
+      {
+        "image": "/src/assets/images/reception-table.jpg",
+        "alt": "Wedding reception table with flowers",
+        "caption": "Reception",
+        "size": "wide",
+        "focus": ""
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About R2 Media",
+    "heading": "16 years of",
+    "headingAccent": "packed dance floors.",
+    "text": "R2 Media was founded by Sacramento DJ Viktor Ramos, known to clients as DJ Vik. For 16 years, R2 Media has brought the music, the MC, the photos and the photo booth to weddings, company events, birthdays and parties across Sacramento, Napa, the Bay Area and Lake Tahoe.",
+    "facts": [
+      {
+        "label": "In business",
+        "value": "16 years",
+        "wide": false
+      },
+      {
+        "label": "WeddingWire rating",
+        "value": "5.0",
+        "wide": false
+      },
+      {
+        "label": "Services",
+        "value": "DJ & MC · Photography · Photo Booth",
+        "wide": true
+      },
+      {
+        "label": "Service area",
+        "value": "Sacramento · Napa · Bay Area · Lake Tahoe",
+        "wide": true
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Kind words",
+    "heading": "What our clients say.",
+    "linkText": "Read all our reviews on WeddingWire →",
+    "score": "5.0",
+    "scoreNote": "Average across the WeddingWire reviews below",
+    "categories": [
+      {
+        "label": "Quality of service",
+        "score": "5.0"
+      },
+      {
+        "label": "Response time",
+        "score": "5.0"
+      },
+      {
+        "label": "Professionalism",
+        "score": "5.0"
+      },
+      {
+        "label": "Value",
+        "score": "5.0"
+      },
+      {
+        "label": "Flexibility",
+        "score": "5.0"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "heading": "Frequently asked."
+  },
+  "book": {
+    "eyebrow": "Book a call",
+    "heading": "Check your date",
+    "headingAccent": "and talk it through.",
+    "intro": "Pick a time that works for you. Calls run about 20 minutes. We'll talk about your event, answer your questions and send a custom quote.",
+    "ticks": [
+      "No pressure, no obligation",
+      "Phone or video, your choice",
+      "Quote within 24 hours"
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get a quote",
+    "heading": "Rather fill out a form?"
+  }
+}

@@ -1,0 +1,18 @@
+      <form class="card quote-form" id="quoteForm" novalidate>
+        <label class="field">Name<input id="qf-name" name="name" autocomplete="name" required></label>
+        <label class="field">Email<input id="qf-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="field">Phone<input id="qf-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label class="field">Event type
+          <select id="qf-type" name="eventType">
+            <option>Wedding</option><option>Company event</option><option>Birthday</option><option>Party</option><option>Other</option>
+          </select>
+        </label>
+        <label class="field">Event date<input id="qf-date" name="eventDate" type="date"></label>
+        <label class="field">Guest count<input id="qf-guests" name="guests" inputmode="numeric" placeholder="e.g. 150"></label>
+        <label class="field field-full">Tell us about your event<textarea id="qf-idea" name="idea" rows="4" placeholder="Venue, vibe, services you're interested in..."></textarea></label>
+        <label class="sr-only" aria-hidden="true">Website<input id="qf-website" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="field-full form-foot">
+          <button class="btn" type="submit">Send my request</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </div>
+      </form>

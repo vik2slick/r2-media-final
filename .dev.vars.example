@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local testing (npm run dev). Never commit .dev.vars.
+RESEND_API_KEY=re_your_key_here
+ADMIN_PASSWORD=choose-a-long-password
+IP_SALT=any-long-random-text
+# Cloudflare's test secret: always passes (pair it with test site key 1x00000000000000000000BB in settings)
+# TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+LEAD_FROM_EMAIL=R2 Media Website <leads@your-domain.com>
+# Content editor (/admin) sign-in with your GitHub App. Not needed for local editing with "npm run cms".
+GITHUB_CLIENT_ID=your_github_app_client_id
+GITHUB_CLIENT_SECRET=your_github_app_client_secret

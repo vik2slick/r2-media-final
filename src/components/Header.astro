@@ -1,0 +1,17 @@
+---
+// Site header. On other pages the section links point back to the home page.
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const p = home ? "" : "/";
+const links = [["services", "Services"], ["events", "Events"], ["packages", "Packages"], ["reviews", "Reviews"], ["faq", "FAQ"]];
+---
+<header class="site-header bleed" id="top">
+  <a class="brand" href={home ? "#top" : "/"} aria-label="R2 Media home"><svg class="logo" aria-hidden="true"><use href="#r2-logo"/></svg></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    {links.map(([id, label]) => <a href={`${p}#${id}`}>{label}</a>)}
+    <a href="/blog">Blog</a>
+    <a class="btn btn-small" href={`${p}#book`}>Check your date</a>
+  </nav>
+  <a class="btn btn-small header-book" href={`${p}#book`}>Book</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>

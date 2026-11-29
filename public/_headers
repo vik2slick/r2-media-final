@@ -1,0 +1,27 @@
+# Security headers for every page and file
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'
+
+# Photos and songs rarely change: let browsers keep them for a day
+/assets/img/*
+  Cache-Control: public, max-age=86400
+/music/*
+  Cache-Control: public, max-age=86400
+/music/playlist.json
+  Cache-Control: no-cache
+
+# Resized photos have unique names, so browsers can keep them for a year
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Content editor: never cached, never in search results
+/admin/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://api.github.com; media-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com http://localhost:8081; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'

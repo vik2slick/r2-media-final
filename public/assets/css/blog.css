@@ -1,0 +1,25 @@
+/* Blog pages only (the home page doesn't load this file) */
+.blog-h1 { font-family: var(--f-display); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 16px; }
+.blog-h1 em { color: var(--accent); }
+.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.post-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.post-cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.post-card-body { padding: 20px 22px 24px; display: grid; gap: 8px; }
+.post-card h2 { font-size: 1.6rem; margin: 0; line-height: 1.15; }
+.post-card h2 a { color: inherit; text-decoration: none; }
+.post-card h2 a:hover { color: var(--accent); }
+.post-date { font-size: .85rem; color: var(--muted); margin: 0; letter-spacing: .04em; }
+.post { max-width: 760px; margin-inline: auto; }
+.post .eyebrow a { color: inherit; }
+.post-hero { width: 100%; height: auto; border-radius: 18px; margin: 12px 0 28px; display: block; }
+.prose { font-size: 1.08rem; line-height: 1.75; }
+.prose h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin: 40px 0 12px; }
+.prose h3 { font-size: 1.35rem; margin: 28px 0 8px; }
+.prose p, .prose li { color: var(--muted); }
+.prose strong { color: var(--fg); }
+.prose a { color: var(--accent); }
+.prose ul, .prose ol { padding-left: 1.3em; display: grid; gap: 6px; }
+.prose img { max-width: 100%; height: auto; border-radius: 14px; }
+.prose blockquote { margin: 24px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent-fill); font-style: italic; }
+.post-cta { margin-top: 48px; padding: 24px; display: grid; gap: 10px; }
+.post-cta p { margin: 0; }

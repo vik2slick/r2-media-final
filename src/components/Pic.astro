@@ -1,0 +1,10 @@
+---
+// A responsive photo from src/assets/images (resized and converted to WebP at build time).
+import { responsive } from "../lib/site";
+interface Props { src: string; alt?: string; sizes?: string; class?: string; focus?: string; eager?: boolean; single?: boolean; maxWidth?: number }
+const { src, alt = "", sizes, class: cls, focus, eager = false, single = false, maxWidth } = Astro.props;
+const img = await responsive(src, single ? 800 : maxWidth);
+---
+<img class={cls} src={img.src} srcset={single ? undefined : img.srcset} sizes={single ? undefined : sizes} alt={alt}
+  loading={eager ? undefined : "lazy"} decoding={eager ? undefined : "async"} fetchpriority={eager ? "high" : undefined}
+  width={img.width} height={img.height} style={focus ? `object-position: ${focus}` : undefined}>

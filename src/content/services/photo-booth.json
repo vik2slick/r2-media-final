@@ -1,0 +1,11 @@
+{
+  "title": "Photo Booth",
+  "icon": "booth",
+  "summary": "Open-air and enclosed booths with instant prints, GIFs and boomerangs. Guests leave with a keepsake and you get every shot in a digital gallery.",
+  "items": [
+    "Custom print templates with your names or logo",
+    "Props, backdrops and a friendly attendant",
+    "Instant text and email sharing"
+  ],
+  "order": 3
+}

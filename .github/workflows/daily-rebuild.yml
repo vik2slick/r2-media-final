@@ -1,0 +1,18 @@
+# Rebuilds the site every morning so blog posts scheduled for today go live.
+# Needs one repository secret, CLOUDFLARE_DEPLOY_HOOK (see README → "Scheduled posts").
+name: Daily rebuild
+on:
+  schedule:
+    - cron: "17 13 * * *" # 6:17 AM Pacific (5:17 in winter)
+  workflow_dispatch:
+permissions: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "CLOUDFLARE_DEPLOY_HOOK isn't set; skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Build started."

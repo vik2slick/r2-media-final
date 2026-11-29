@@ -1,0 +1,9 @@
+---
+interface Props { eyebrow: string; heading: string; accent?: string; id: string; center?: boolean }
+const { eyebrow, heading, accent, id, center = false } = Astro.props;
+---
+<header class={center ? "section-head center" : "section-head"}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id={id}>{heading}{accent && <> <em>{accent}</em></>}</h2>
+  <slot />
+</header>

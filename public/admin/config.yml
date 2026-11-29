@@ -1,0 +1,378 @@
+# Content editor settings (Decap CMS). Change "repo" to your GitHub repository, e.g. yourname/r2-media-site.
+backend:
+  name: github
+  repo: vik2slick/r2-media-final
+  branch: main
+  base_url: https://r2-media.com   # your site address; change when you connect your domain
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+# "npm run cms" lets you edit on your own computer without GitHub sign-in
+local_backend: true
+
+site_url: https://r2-media.com
+display_url: https://r2-media.com
+logo_url: /assets/img/brand/r2-media-logo-original.svg
+
+# Photos you upload are saved here and resized automatically when the site builds
+media_folder: src/assets/images
+public_folder: /src/assets/images
+
+collections:
+  # ---------------- BLOG ----------------
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('MMM D, YYYY')}}{{draft | ternary(' · DRAFT', '')}}"
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Use the words people search for, e.g. “Napa wedding photo booth ideas”." }
+      - { label: Google title, name: seoTitle, widget: string, required: false, pattern: ['^.{0,60}$', "Keep it to 60 characters or fewer so Google doesn't cut it off."], hint: "Shorter title for search results, 60 characters max. Leave empty to use the title." }
+      - { label: Short description, name: description, widget: text, hint: "One or two sentences. Shown in Google results and on the blog page." }
+      - { label: Publish date, name: date, widget: datetime, default: "{{now}}", date_format: "MMM D, YYYY", time_format: false, format: "YYYY-MM-DD", hint: "Pick a future date to schedule the post. It goes live that morning." }
+      - { label: Last updated, name: updated, widget: datetime, required: false, date_format: "MMM D, YYYY", time_format: false, format: "YYYY-MM-DD", hint: "Set this when you make a real update to an older post." }
+      - { label: Cover photo, name: cover, widget: image, required: false, choose_url: false }
+      - { label: Cover photo description, name: coverAlt, widget: string, required: false, hint: "Describe the photo for people using screen readers." }
+      - { label: Draft (hide from the site), name: draft, widget: boolean, default: false }
+      - { label: Post, name: body, widget: markdown }
+
+  # ---------------- HOME PAGE LISTS ----------------
+  - name: reviews
+    label: Reviews
+    label_singular: Review
+    folder: src/content/reviews
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Order on the page, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Headline, name: title, widget: string }
+      - { label: Review text, name: text, widget: text }
+      - { label: Caption, name: caption, widget: string, default: "Wedding client · WeddingWire review" }
+      - { label: Stars, name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+
+  - name: faqs
+    label: FAQ
+    label_singular: Question
+    folder: src/content/faqs
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: question
+    summary: "{{order}}. {{question}}"
+    sortable_fields: [order, question]
+    fields:
+      - { label: Order on the page, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Question, name: question, widget: string }
+      - { label: Answer, name: answer, widget: text, hint: "Plain text. Also shown to Google and AI assistants." }
+
+  - name: packages
+    label: Packages
+    label_singular: Package
+    folder: src/content/packages
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{order}}. {{name}}"
+    fields:
+      - { label: Order on the page, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Name, name: name, widget: string }
+      - { label: Short description, name: description, widget: string }
+      - { label: What's included, name: items, widget: list, field: { label: Item, name: item, widget: string } }
+      - { label: Highlight this package, name: featured, widget: boolean, default: false }
+      - { label: Highlight label, name: flag, widget: string, required: false, hint: "e.g. “DJ + Booth”. Shown only on the highlighted package." }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { label: Order on the page, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Name, name: title, widget: string }
+      - { label: Icon, name: icon, widget: select, options: [{ label: Turntable (DJ), value: dj }, { label: Camera, value: camera }, { label: Photo booth, value: booth }] }
+      - { label: Description, name: summary, widget: text }
+      - { label: Highlights, name: items, widget: list, field: { label: Item, name: item, widget: string } }
+
+  # ---------------- PAGES AND SETTINGS ----------------
+  - name: pages
+    label: Pages & settings
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Home page text and photos
+        file: src/data/home.json
+        format: json
+        fields:
+          - label: Top of page
+            name: hero
+            widget: object
+            fields:
+              - { label: Main search heading (small text above the title), name: keywordHeading, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Title, second line (blue), name: titleAccent, widget: string }
+              - { label: Intro paragraph, name: lead, widget: text }
+              - { label: Main button, name: primaryButton, widget: string }
+              - { label: Second button (opens chat), name: secondaryButton, widget: string }
+              - { label: Main photo, name: image, widget: image, choose_url: false }
+              - { label: Main photo description, name: imageAlt, widget: string }
+              - { label: Round photo, name: inset, widget: image, choose_url: false }
+              - { label: Round photo description, name: insetAlt, widget: string }
+              - { label: Round photo focus point, name: insetFocus, widget: string, required: false, hint: "Which part stays visible, e.g. “50% 50%” for the center, “86% 50%” for the right side." }
+              - { label: Badge (script word), name: tagScript, widget: string }
+              - { label: Badge text, name: tagText, widget: string }
+          - label: Services section
+            name: services
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - { label: Intro, name: intro, widget: text }
+          - label: Behind the decks
+            name: decks
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - label: Cards
+                name: cards
+                widget: list
+                summary: "{{fields.script}}"
+                fields:
+                  - { label: Script label, name: script, widget: string }
+                  - { label: Heading, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Photo, name: image, widget: image, choose_url: false }
+                  - { label: Photo description, name: imageAlt, widget: string }
+                  - { label: Photo focus point, name: imageFocus, widget: string, required: false, hint: "e.g. “50% 62%”. Leave empty for the center." }
+                  - { label: Round photo, name: inset, widget: image, choose_url: false }
+                  - { label: Round photo description, name: insetAlt, widget: string }
+                  - { label: Round photo focus point, name: insetFocus, widget: string, required: false }
+                  - { label: Round photo on the left, name: insetLeft, widget: boolean, default: false }
+          - label: Events section
+            name: events
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - label: Event cards
+                name: cards
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Button text, name: button, widget: string }
+                  - { label: Chat topic (what the assistant starts with), name: chatTopic, widget: select, options: [Wedding, Company event, Birthday, Party, Other] }
+                  - { label: Background photo, name: image, widget: image, choose_url: false }
+          - label: Sample timeline
+            name: timeline
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Button text, name: button, widget: string }
+              - { label: Timeline name (for screen readers), name: listLabel, widget: string }
+              - label: Timeline
+                name: items
+                widget: list
+                summary: "{{fields.time}} {{fields.title}}"
+                fields:
+                  - { label: Time, name: time, widget: string }
+                  - { label: Moment, name: title, widget: string }
+                  - { label: Detail, name: detail, widget: string }
+          - label: Booking steps
+            name: process
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - label: Steps
+                name: steps
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Link, name: link, widget: select, default: none, options: [{ label: None, value: none }, { label: Open the chat, value: chat }, { label: Go to booking calendar, value: book }] }
+                  - { label: Link text, name: linkText, widget: string, required: false }
+          - label: Packages section
+            name: packages
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Intro, name: intro, widget: text }
+          - label: Photo gallery
+            name: gallery
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - label: Photos
+                name: items
+                widget: list
+                summary: "{{fields.caption}} ({{fields.size}})"
+                fields:
+                  - { label: Photo, name: image, widget: image, choose_url: false }
+                  - { label: Description, name: alt, widget: string }
+                  - { label: Caption, name: caption, widget: string }
+                  - { label: Size, name: size, widget: select, default: wide, options: [{ label: Large (2 wide × 2 tall), value: large }, { label: Wide, value: wide }, { label: Small, value: small }] }
+                  - { label: Focus point, name: focus, widget: string, required: false, hint: "e.g. “30% 50%”. Leave empty for the center." }
+          - label: About
+            name: about
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - { label: Text, name: text, widget: text }
+              - label: Facts
+                name: facts
+                widget: list
+                summary: "{{fields.label}}: {{fields.value}}"
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Value, name: value, widget: string }
+                  - { label: Full width, name: wide, widget: boolean, default: false }
+          - label: Reviews section
+            name: reviews
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: WeddingWire link text, name: linkText, widget: string }
+              - { label: Overall score, name: score, widget: string }
+              - { label: Score note, name: scoreNote, widget: string }
+              - label: Category scores
+                name: categories
+                widget: list
+                summary: "{{fields.label}} {{fields.score}}"
+                fields:
+                  - { label: Category, name: label, widget: string }
+                  - { label: Score, name: score, widget: string }
+          - label: FAQ section
+            name: faq
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+          - label: Booking section
+            name: book
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading (italic part), name: headingAccent, widget: string, required: false }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Checklist, name: ticks, widget: list, field: { label: Item, name: item, widget: string } }
+          - label: Contact section
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small label, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+
+      - name: music
+        label: Music playlist
+        file: public/music/playlist.json
+        format: json
+        fields:
+          - label: Songs (played in this order)
+            name: tracks
+            widget: list
+            summary: "{{fields.title}} · {{fields.artist}}"
+            fields:
+              - { label: Song file (MP3, under 25 MB), name: src, widget: file, choose_url: false, media_folder: /public/music, public_folder: /music }
+              - { label: Title, name: title, widget: string }
+              - { label: Artist, name: artist, widget: string, required: false }
+
+      - name: settings
+        label: Business details & settings
+        file: src/data/settings.json
+        format: json
+        fields:
+          - { label: Site address, name: siteUrl, widget: string, hint: "e.g. https://r2media.com. Used for Google, share previews and the sitemap. Also update it in this editor's config.yml." }
+          - { label: Business name, name: businessName, widget: string }
+          - { label: Google title (home page), name: seoTitle, widget: string, pattern: ['^.{0,60}$', "60 characters or fewer."] }
+          - { label: Google description (home page), name: seoDescription, widget: text, pattern: ['^[\s\S]{50,160}$', "Between 50 and 160 characters."] }
+          - { label: Share preview title, name: shareTitle, widget: string }
+          - { label: Share preview description, name: shareDescription, widget: text }
+          - { label: Business description (for Google and AI assistants), name: description, widget: text }
+          - { label: Owner, name: founder, widget: string }
+          - { label: Owner nickname, name: founderAlias, widget: string }
+          - { label: Year founded, name: foundingYear, widget: string }
+          - { label: Phone, name: phone, widget: string, hint: "Format: (916) 890-4900" }
+          - { label: Email, name: email, widget: string }
+          - { label: City, name: baseCity, widget: string }
+          - { label: State, name: region, widget: string }
+          - { label: Service areas (for Google), name: serviceAreas, widget: list }
+          - { label: Services (for Google), name: searchServices, widget: list }
+          - { label: Footer services line, name: servicesLine, widget: string }
+          - { label: Footer service-area line, name: serviceAreaLine, widget: string }
+          - { label: Calendly link, name: calendlyUrl, widget: string }
+          - { label: Instagram, name: instagram, widget: string, required: false }
+          - { label: Facebook, name: facebook, widget: string, required: false }
+          - { label: YouTube, name: youtube, widget: string, required: false }
+          - { label: WeddingWire, name: weddingwire, widget: string, required: false }
+          - { label: Turnstile site key (spam protection), name: turnstileSiteKey, widget: string, required: false, hint: "From Cloudflare → Turnstile. Its secret key goes in Cloudflare as TURNSTILE_SECRET_KEY." }
+          - label: Music player
+            name: music
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Start playing automatically, name: autoplay, widget: boolean }
+              - { label: Volume (0 to 1), name: volume, widget: number, value_type: float, min: 0, max: 1, step: 0.05 }
+              - { label: Shuffle, name: shuffle, widget: boolean }
+          - label: Tracking and ads
+            name: tracking
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Google Tag Manager ID, name: gtmId, widget: string, required: false, hint: "GTM-…" }
+              - { label: GA4 runs inside Tag Manager, name: ga4ViaGtm, widget: boolean, hint: "Keep on while your GA4 tag is in Tag Manager." }
+              - { label: GA4 measurement ID (only without Tag Manager), name: ga4Id, widget: string, required: false }
+              - { label: Google Ads ID, name: googleAdsId, widget: string, required: false, hint: "AW-…" }
+              - { label: Google Ads lead label, name: googleAdsLeadLabel, widget: string, required: false }
+              - { label: Google Ads booking label, name: googleAdsBookingLabel, widget: string, required: false }
+              - { label: Google Ads contact label, name: googleAdsContactLabel, widget: string, required: false }
+              - { label: Meta Pixel ID, name: metaPixelId, widget: string, required: false }

@@ -1,0 +1,29 @@
+# Cloudflare Pages project for the R2 Media website.
+# Static site in public/, server code in functions/, lead database in D1.
+name = "r2-media-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-20"
+
+[vars]
+# Where new-lead emails go (comma-separate several addresses)
+LEAD_TO_EMAIL = "prodjmusic10@gmail.com"
+# Sender for lead emails. Must be on a domain you've verified in Resend, e.g. "R2 Media Website <leads@r2media.com>"
+LEAD_FROM_EMAIL = ""
+# Extra sites allowed to post leads besides this one (comma-separated), usually empty
+ALLOWED_ORIGINS = ""
+# Delete leads older than this many months (e.g. "24"). Empty = keep every lead.
+LEAD_RETENTION_MONTHS = ""
+
+# Lead database. Create it with: npx wrangler d1 create r2-leads
+# then paste the database_id it prints below.
+[[d1_databases]]
+binding = "DB"
+database_name = "r2-leads"
+database_id = "aa8141c2-2ed4-409a-9aa8-63b6774ac880"
+
+# Secrets (never put these in this file). Set them with:
+#   npx wrangler pages secret put RESEND_API_KEY   (from resend.com)
+#   npx wrangler pages secret put ADMIN_PASSWORD   (password for /admin/leads, 20+ characters)
+#   npx wrangler pages secret put IP_SALT          (any long random text)
+#   npx wrangler pages secret put TURNSTILE_SECRET_KEY   (Cloudflare → Turnstile)
+#   npx wrangler pages secret put GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET   (the editor's GitHub App)

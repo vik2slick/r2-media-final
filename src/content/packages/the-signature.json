@@ -1,0 +1,13 @@
+{
+  "name": "The Signature",
+  "description": "Music plus the photo booth everyone lines up for.",
+  "items": [
+    "Everything in The Essentials",
+    "3 hours of photo booth with attendant",
+    "Unlimited prints, custom template",
+    "Online gallery of every booth photo"
+  ],
+  "featured": true,
+  "flag": "DJ + Booth",
+  "order": 2
+}

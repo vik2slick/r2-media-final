@@ -1,0 +1,50 @@
+{
+  "siteUrl": "https://r2-media.com",
+  "businessName": "R2 Media",
+  "description": "Wedding and event DJ & MC, photography and photo booth for weddings, company events, birthdays and parties in Sacramento, Napa, the Bay Area and Lake Tahoe.",
+  "seoTitle": "Sacramento Wedding DJ, Photo Booth & Photography | R2 Media",
+  "seoDescription": "Sacramento wedding & event DJ, photography and photo booth, serving Napa, the Bay Area and Lake Tahoe. 16 years in business, 5.0 on WeddingWire.",
+  "shareTitle": "R2 Media | Sacramento Wedding DJ, Photo Booth & Photography",
+  "shareDescription": "DJ, photography and photo booth for weddings, company events and parties in Sacramento, Napa, the Bay Area and Lake Tahoe.",
+  "founder": "Viktor Ramos",
+  "founderAlias": "DJ Vik",
+  "foundingYear": "2010",
+  "phone": "(916) 890-4900",
+  "email": "prodjmusic10@gmail.com",
+  "baseCity": "Sacramento",
+  "region": "CA",
+  "serviceAreas": [
+    "Sacramento",
+    "Napa",
+    "San Francisco Bay Area",
+    "Lake Tahoe"
+  ],
+  "servicesLine": "DJ · Photography · Photo Booth",
+  "serviceAreaLine": "Serving Sacramento, Napa, the Bay Area, Lake Tahoe and surrounding areas",
+  "calendlyUrl": "https://calendly.com/vik2slick/30min",
+  "instagram": "https://www.instagram.com/djvik2slick/",
+  "facebook": "https://www.facebook.com/realtordjvik2/",
+  "youtube": "https://www.youtube.com/@vik2slick",
+  "weddingwire": "https://www.weddingwire.com/reviews/prodjmusic-sacramento",
+  "music": {
+    "autoplay": true,
+    "volume": 0.5,
+    "shuffle": false
+  },
+  "tracking": {
+    "gtmId": "GTM-M9VQX8QV",
+    "ga4ViaGtm": true,
+    "ga4Id": "",
+    "googleAdsId": "",
+    "googleAdsLeadLabel": "",
+    "googleAdsBookingLabel": "",
+    "googleAdsContactLabel": "",
+    "metaPixelId": ""
+  },
+  "searchServices": [
+    "Wedding & event DJ and MC",
+    "Event photography",
+    "Photo booth rental"
+  ],
+  "turnstileSiteKey": ""
+}
