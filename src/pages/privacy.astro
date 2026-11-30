@@ -1,6 +1,7 @@
 ---
 // Privacy policy. EDIT: have it reviewed for your business before you rely on it.
 import { settings, telHref, absolute } from "../lib/site";
+import { asset } from "../lib/assets";
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -13,7 +14,7 @@ import { settings, telHref, absolute } from "../lib/site";
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href={asset("/assets/css/style.css")}>
 <style is:global>
   .policy { max-width: 760px; margin-inline: auto; padding-block: 48px 80px; }
   .policy h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 32px 0 8px; }
@@ -25,9 +26,9 @@ import { settings, telHref, absolute } from "../lib/site";
   .choices { margin-top: 14px; padding: 18px 20px; display: grid; gap: 12px; }
   .choices p { color: var(--fg); margin: 0; }
 </style>
-<script is:inline src="/assets/js/config.js" defer></script>
-<script is:inline src="/assets/js/core.js" defer></script>
-<script is:inline src="/assets/js/components/analytics.js" defer></script>
+<script is:inline src={asset("/assets/js/config.js")} defer></script>
+<script is:inline src={asset("/assets/js/core.js")} defer></script>
+<script is:inline src={asset("/assets/js/components/analytics.js")} defer></script>
 </head>
 <body>
 <main class="policy bleed">

@@ -6,6 +6,7 @@ import Footer from "../components/Footer.astro";
 import Widgets from "../components/Widgets.astro";
 import MobileCta from "../components/MobileCta.astro";
 import { settings, absolute } from "../lib/site";
+import { asset } from "../lib/assets";
 
 interface Props {
   title: string; description: string; path: string;
@@ -50,9 +51,9 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {preload && <link rel="preload" as="image" href={preload.src} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high">}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
-{extraCss.map((href) => <link rel="stylesheet" href={href}>)}
-{scripts.map((s) => <script is:inline src={`/assets/js/${s}.js`} defer></script>)}
+<link rel="stylesheet" href={asset("/assets/css/style.css")}>
+{extraCss.map((href) => <link rel="stylesheet" href={asset(href)}>)}
+{scripts.map((s) => <script is:inline src={asset(`/assets/js/${s}.js`)} defer></script>)}
 </head>
 <body>
 <LogoSprite />

@@ -493,7 +493,7 @@ h3 { font-size: 1.55rem; }
   .chat-launcher { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 64px; height: 64px; padding: 0; justify-content: center; border-radius: 50%; }
   .chat-launcher-text, .chat-launcher-dot { display: none; }
   /* Quick-contact bar: sits in the dock left of the chat button; moves above the music player when songs are added */
-  .mobile-cta { position: fixed; z-index: 65; display: flex; gap: 6px; padding: 6px; align-items: stretch;
+  .mobile-cta { position: fixed; z-index: 65; display: flex !important; gap: 6px; padding: 6px; align-items: stretch;
     left: calc(12px + env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: calc(100vw - 92px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); height: 64px;
     background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 18px;
@@ -505,7 +505,7 @@ h3 { font-size: 1.55rem; }
   .mobile-cta .mobile-cta-main { flex: 1.5; background: var(--accent-fill); color: var(--accent-ink); font-size: .9rem; }
   body:has(#player:not([hidden])) .mobile-cta { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); }
   body:has(#player:not([hidden])) { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
-  body:has(.chat-panel:not([hidden])) .mobile-cta { display: none; }
+  body:has(.chat-panel:not([hidden])) .mobile-cta { display: none !important; }
   .chat-launcher-icon { display: block; }
   .chat-panel { right: 0; bottom: 0; width: 100vw; height: 100%; height: 100dvh; border-radius: 0; border: 0; padding-top: env(safe-area-inset-top, 0px); }
 }
@@ -517,7 +517,7 @@ h3 { font-size: 1.55rem; }
 }
 
 /* Quick-contact bar is for phones only */
-@media (min-width: 641px) { .mobile-cta { display: none; } }
+@media (min-width: 641px) { .mobile-cta { display: none !important; } }
 
 /* Bot check, shown only when Cloudflare needs a click (rare) */
 .r2-turnstile { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1000; }
