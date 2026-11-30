@@ -27,6 +27,7 @@
   "youtube": "https://www.youtube.com/@vik2slick",
   "weddingwire": "https://www.weddingwire.com/reviews/prodjmusic-sacramento/8105fab71ca1667f.html",
   "music": {
+    "enabled": false,
     "autoplay": true,
     "volume": 0.5,
     "shuffle": false

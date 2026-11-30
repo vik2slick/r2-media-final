@@ -120,7 +120,7 @@ Go to **yourdomain.com/admin** and sign in with GitHub.
 - **Home page text and photos:** Pages & settings → Home page text and photos. Each section of the page has its own group.
 - **Reviews, FAQ, packages, services:** each has its own list. Change "Order on the page" to reorder.
 - **Phone, email, links, Calendly, tracking IDs:** Pages & settings → Business details & settings.
-- **Songs:** Pages & settings → Music playlist → Add songs → upload an MP3 (under 25 MB). To delete a song for good, delete its file from `public/music` on github.com.
+- **Songs:** the music player is **off** for now. To bring it back: Pages & settings → Music playlist → Add songs → upload an MP3 (under 25 MB), then Business details & settings → Music player → turn on **Show the music player**. To delete a song for good, delete its file from `public/music` on github.com.
 
 Click **Publish → Publish now**. The site updates in about a minute (watch progress in Cloudflare → your project → Deployments). To undo a change, revert its commit on GitHub, or ask Claude.
 

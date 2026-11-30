@@ -4,6 +4,7 @@ import LogoSprite from "../components/LogoSprite.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Widgets from "../components/Widgets.astro";
+import MusicPlayer from "../components/MusicPlayer.astro";
 import MobileCta from "../components/MobileCta.astro";
 import { settings, absolute } from "../lib/site";
 import { asset } from "../lib/assets";
@@ -20,7 +21,7 @@ const canonical = absolute(path);
 // The home page needs every feature; other pages skip the hero sparkle, card carousels and booking calendar
 const homeOnly = ["components/sparkle", "components/carousel", "components/booking"];
 const scripts = ["config", "core", "components/analytics", "components/nav", ...(home ? homeOnly : []),
-  ...(formOnPage ? ["components/quote-form"] : []), "components/chatbot", "components/player"];
+  ...(formOnPage ? ["components/quote-form"] : []), "components/chatbot", ...(settings.music.enabled ? ["components/player"] : [])];
 const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
 <!DOCTYPE html>
@@ -63,6 +64,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
   <slot />
 </main>
 <Footer home={home} />
+{settings.music.enabled && <MusicPlayer />}
 <Widgets />
 <MobileCta formOnPage={formOnPage} />
 </body>

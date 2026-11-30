@@ -1,0 +1,23 @@
+<!-- MUSIC PLAYER (songs come from the /music folder) -->
+<aside class="player" id="player" aria-label="Music player" data-state="idle">
+  <audio id="playerAudio" preload="metadata"></audio>
+  <div class="player-bar">
+    <button class="player-disc" id="playerPlay" type="button" aria-label="Play music">
+      <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <div class="player-meta">
+      <p class="player-label" id="playerLabel">Tap to play</p>
+      <p class="player-title" id="playerTitle">R2 Media mix</p>
+      <div class="player-progress" id="playerProgress" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="playerFill"></span></div>
+    </div>
+    <div class="player-controls">
+      <button type="button" id="playerPrev" class="ic-solid" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" id="playerNext" class="ic-solid" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button type="button" id="playerMute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+      <button type="button" id="playerList" aria-label="Show playlist" aria-expanded="false" aria-controls="playerTracks"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h8M18 15v6M18 15l3-1"/></svg></button>
+      <button type="button" id="playerMin" aria-label="Minimize player"><svg viewBox="0 0 24 24"><path d="M6 12h12"/><path class="ic-expand" d="M12 6v12"/></svg></button>
+    </div>
+  </div>
+  <ol class="player-tracks" id="playerTracks" hidden></ol>
+</aside>

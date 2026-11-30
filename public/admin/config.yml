@@ -401,6 +401,7 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - { label: Show the music player, name: enabled, widget: boolean, default: false, hint: "Turn on after adding songs in Music playlist." }
               - { label: Start playing automatically, name: autoplay, widget: boolean }
               - { label: Volume (0 to 1), name: volume, widget: number, value_type: float, min: 0, max: 1, step: 0.05 }
               - { label: Shuffle, name: shuffle, widget: boolean }
